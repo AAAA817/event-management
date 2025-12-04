@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Technical Event Management - Dashboards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div id="headerTitle">Technical Event Management System</div></header>
+  <div class="wrap">
+    <!-- HOME VIEW -->
+    <div id="homeView" class="card">
+      <div class="topbar">
+        <h2 style="margin:0">Welcome</h2>
+        <div><button class="btn" id="startBtn">Get Started</button></div>
+      </div>
+      <p class="muted">Click Get Started then choose Admin / Vendor / User. Each has a dedicated dashboard page.</p>
+      <div class="role-chooser">
+        <button class="btn role-btn" data-role="admin">Admin</button>
+        <button class="btn role-btn" data-role="vendor">Vendor</button>
+        <button class="btn role-btn" data-role="user">User</button>
+      </div>
+      <div style="margin-top:12px" class="muted">
+        Demo creds — Admin: <code>admin/admin123</code>, Vendor: <code>v1/123</code>, User: <code>u1/123</code>
+      </div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="adminLoginView" class="card hidden">
+      <div class="topbar"><h3 style="margin:0">Admin Login</h3></div>
+      <div style="max-width:520px">
+        <label for="adminLoginId">Admin ID</label>
+        <div class="input-row"><input id="adminLoginId" type="text" placeholder="admin"></div>
+        <label for="adminLoginPwd">Password</label>
+        <div class="input-row">
+          <input id="adminLoginPwd" type="password" placeholder="admin123">
+          <button class="eye" data-target="adminLoginPwd">👁️</button>
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn" id="adminLoginBtn">Sign in</button>
+          <button class="btn secondary" id="adminBackBtn">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="adminDash" class="card hidden">
+      <div class="topbar">
+        <h3 style="margin:0">Admin Dashboard</h3>
+        <div><button class="btn" id="adminLogout">Logout</button></div>
+      </div>
+      <div class="grid">
+        <div class="side card" id="adminSide">
+          <div class="menu-item active" data-admin-pane="maintenance">Maintenance Menu</div>
+          <div class="menu-item" data-admin-pane="members">Add/Update Memberships</div>
+          <div class="menu-item" data-admin-pane="users">Users Management</div>
+          <div class="menu-item" data-admin-pane="vendors">Vendor Management</div>
+        </div>
+        <div class="card" id="adminContent"></div>
+      </div>
+    </div>
+
+    <!-- VENDOR LOGIN -->
+    <div id="vendorLoginView" class="card hidden">
+      <div class="topbar"><h3 style="margin:0">Vendor Login</h3></div>
+      <div style="max-width:520px">
+        <label>Vendor ID</label>
+        <div class="input-row"><input id="vendorLoginId" type="text" placeholder="v1"></div>
+        <label>Password</label>
+        <div class="input-row">
+          <input id="vendorLoginPwd" type="password" placeholder="123">
+          <button class="eye" data-target="vendorLoginPwd">👁️</button>
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn" id="vendorLoginBtn">Sign in</button>
+          <button class="btn secondary" id="vendorBackBtn">Back</button>
+          <button class="btn secondary" id="vendorToRegisterBtn">Register</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VENDOR REGISTER -->
+    <div id="vendorRegisterView" class="card hidden">
+      <h3>Create Vendor</h3>
+      <div style="max-width:520px">
+        <label>Vendor ID</label>
+        <div class="input-row"><input id="vendorRegId" type="text" placeholder="choose id"></div>
+        <label>Password</label>
+        <div class="input-row"><input id="vendorRegPwd" type="password"><button class="eye" data-target="vendorRegPwd">👁️</button></div>
+        <div style="margin-top:12px">
+          <button class="btn" id="vendorRegBtn">Create Account</button>
+          <button class="btn secondary" id="vendorRegBackBtn">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VENDOR DASHBOARD -->
+    <div id="vendorDash" class="card hidden">
+      <div class="topbar">
+        <h3 style="margin:0">Vendor Dashboard</h3>
+        <div><button class="btn" id="vendorLogout">Logout</button></div>
+      </div>
+      <div class="grid">
+        <div class="side card" id="vendorSide">
+          <div class="menu-item active" data-v-pane="main">Main Page</div>
+          <div class="menu-item" data-v-pane="myitems">Your Items</div>
+          <div class="menu-item" data-v-pane="additem">Add New Item</div>
+          <div class="menu-item" data-v-pane="transactions">Transactions</div>
+        </div>
+        <div class="card" id="vendorContent"></div>
+      </div>
+    </div>
+
+    <!-- USER LOGIN -->
+    <div id="userLoginView" class="card hidden">
+      <div class="topbar"><h3 style="margin:0">User Login</h3></div>
+      <div style="max-width:520px">
+        <label>User ID</label>
+        <div class="input-row"><input id="userLoginId" type="text" placeholder="u1"></div>
+        <label>Password</label>
+        <div class="input-row"><input id="userLoginPwd" type="password" placeholder="123"><button class="eye" data-target="userLoginPwd">👁️</button></div>
+        <div style="margin-top:12px">
+          <button class="btn" id="userLoginBtn">Sign in</button>
+          <button class="btn secondary" id="userBackBtn">Back</button>
+          <button class="btn secondary" id="userToRegisterBtn">Register</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- USER REGISTER -->
+    <div id="userRegisterView" class="card hidden">
+      <h3>Create User</h3>
+      <div style="max-width:520px">
+        <label>User ID</label>
+        <div class="input-row"><input id="userRegId" type="text" placeholder="choose id"></div>
+        <label>Password</label>
+        <div class="input-row"><input id="userRegPwd" type="password"><button class="eye" data-target="userRegPwd">👁️</button></div>
+        <div style="margin-top:12px">
+          <button class="btn" id="userRegBtn">Create Account</button>
+          <button class="btn secondary" id="userRegBackBtn">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- USER DASHBOARD -->
+    <div id="userDash" class="card hidden">
+      <div class="topbar">
+        <h3 style="margin:0">User Dashboard</h3>
+        <div><button class="btn" id="userLogout">Logout</button></div>
+      </div>
+      <div class="grid">
+        <div class="side card" id="userSide">
+          <div class="menu-item active" data-u-pane="vendors">Vendors</div>
+          <div class="menu-item" data-u-pane="cart">Cart</div>
+          <div class="menu-item" data-u-pane="guest">Guest List</div>
+          <div class="menu-item" data-u-pane="orders">Order Status</div>
+        </div>
+        <div class="card" id="userContent"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
